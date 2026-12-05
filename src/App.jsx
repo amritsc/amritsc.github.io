@@ -4,6 +4,7 @@ import { CompanyLogo } from './components/logos';
 import Banner from './components/Banner';
 import Trace from './components/Trace';
 import LiveRepos from './components/LiveRepos';
+import Specialties from './components/Specialties';
 import { ArchitectureDiagram, CopyEmail, Icon, IconTile, PrimaryButton, SecondaryButton } from './components/ui';
 import { Cursor, Preloader, ScrollProgress } from './components/fx';
 import { scene, ScrollTrigger, startSmoothScroll, watchScenes } from './lib/scene';
@@ -57,7 +58,7 @@ const Navigation = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-950/90 backdrop-blur-xl border-b border-cyan-500/10' : ''}`}
     >
       <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <motion.a href="#hero" className="text-xl font-bold tracking-tight" whileHover={{ scale: 1.05 }}>
+        <motion.a href="#hero" className="brand-mark text-xl" whileHover={{ scale: 1.05 }}>
           <span className="text-cyan-400">A</span><span className="text-white">mrit</span><span className="text-cyan-400">.</span>
         </motion.a>
         <div className="hidden md:flex items-center gap-8">
@@ -97,7 +98,7 @@ const HeroSection = () => {
           </span>
         </motion.div>
 
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8">
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="hero-name text-5xl md:text-7xl lg:text-8xl mb-8">
           <motion.span className="inline-block text-white" whileHover={{ textShadow: "0 0 30px rgba(6,182,212,0.5)", transition: { duration: 0.2 } }}>Amrit</motion.span>
           <motion.span 
             className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 ml-4"
@@ -669,7 +670,8 @@ const CertificationsSection = () => {
         { name: "Microsoft Certified: Azure Data Fundamentals", code: "DP-900", status: "completed" },
         { name: "Microsoft Certified: Azure AI Engineer Associate", code: "AI-102", status: "completed" },
         { name: "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals", code: "AB-900", status: "completed" },
-        { name: "Microsoft Certified: Azure Solutions Architect Expert", code: "AZ-305", status: "completed" },
+        { name: "Microsoft Certified: AI Agent Builder Associate", code: "AB-620", status: "upcoming" },
+        { name: "Microsoft Certified: Agentic AI Business Solutions Architect", code: "AB-100", status: "upcoming" },
       ],
     },
     {
@@ -825,6 +827,7 @@ export default function Portfolio() {
         <div className="relative z-[3] overflow-x-clip">
           <Navigation />
           <HeroSection />
+          <Specialties />
           <AboutSection />
           <Banner />
           <WorkSection />
