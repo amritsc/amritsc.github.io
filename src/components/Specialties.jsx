@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 // The products Amrit specializes in, with the same marks used on his LinkedIn banner.
-// Each one floats on a glass tile around his photo. Tiles drift in a slow 3D orbit, lean away
+// Each one floats on a glass tile around the Microsoft mark. Tiles drift in a slow 3D orbit, lean away
 // from the cursor, can be grabbed and flung (they spring back), and light up in turn with the
 // headline. Everything degrades to a calm static grid with reduced motion.
 const PRODUCTS = [
@@ -26,7 +26,6 @@ export default function Specialties() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(null);
-  const [photoOk, setPhotoOk] = useState(true);
   // The animation loop reads hover state without re-subscribing every time it changes.
   const hoveredRef = useRef(null);
   hoveredRef.current = hovered;
@@ -204,21 +203,7 @@ export default function Specialties() {
         <div className="specialties__ring specialties__ring--outer" aria-hidden="true" />
 
         <div className="specialties__me">
-          {photoOk ? (
-            <img
-              src="https://github.com/amritsc.png?size=320"
-              alt="Amrit Chauhan"
-              onError={() => setPhotoOk(false)}
-              draggable="false"
-            />
-          ) : (
-            <img src={asset('/logos/microsoft.svg')} alt="Microsoft" className="specialties__ms-fallback" draggable="false" />
-          )}
-          {photoOk && (
-            <span className="specialties__badge" title="Microsoft">
-              <img src={asset('/logos/microsoft.svg')} alt="" draggable="false" />
-            </span>
-          )}
+          <img src={asset('/logos/microsoft.svg')} alt="Microsoft" className="specialties__ms-fallback" draggable="false" />
         </div>
 
         {PRODUCTS.map((p, i) => (
